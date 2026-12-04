@@ -8,11 +8,12 @@
 #playPauseBtn{
   display:none;
 }
-.delayed-asset {
-  opacity: 0; /* Start completely invisible */
+
+/*.delayed-asset {
+  opacity: 0; 
   animation: fadeIn 0.8s ease-in forwards;
-  animation-delay: 2.9s; /* Wait 2.5 seconds before appearing */
-}
+  animation-delay: 2.9s; 
+}*/
 
 @keyframes fadeIn {
   from {

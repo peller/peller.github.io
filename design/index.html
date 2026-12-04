@@ -59,6 +59,7 @@
         onclick="this.paused ? this.play() : this.pause()"
         loop
       >
+
         <source src="https://jp4348a.github.io/hero.mp4" type="video/mp4" />
         <p>
           Your browser can’t play this video.
@@ -323,5 +324,46 @@
         );
       })();
     </script>
+
+
+
+
+
+
+    <!DOCTYPE html>
+<html>
+<head>
+  <style>
+    .delayed-asset {
+      opacity: 0;
+    }
+
+    .delayed-asset.visible {
+      animation: fadeIn 0.8s ease-in forwards;
+      animation-delay: 2.9s;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <video src="assets/hero.mp4" autoplay muted playsinline></video>
+  <div class="delayed-asset">Hello</div>
+
+  <script>
+    const video = document.querySelector('video');
+    const asset = document.querySelector('.delayed-asset');
+
+    video.addEventListener('play', () => {
+      asset.classList.add('visible');
+    }, { once: true });
+  </script>
+
+</body>
+</html>
   </body>
 </html>
