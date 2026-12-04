@@ -110,12 +110,10 @@
 
     if (isPlaying) {
       playIcon.style.display = 'none';
-      pauseIcon.style.display = 'block';
       btn.setAttribute('aria-label', 'Pause');
       media.play();
     } else {
       playIcon.style.display = 'block';
-      pauseIcon.style.display = 'none';
       btn.setAttribute('aria-label', 'Play');
       media.pause();
     }
