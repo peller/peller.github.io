@@ -5,7 +5,38 @@
   --ph: #fff;
   --band: rgba(255, 202, 27, 0.6);
 }
-#playPauseBtn{
+.delayed-asset {
+  opacity: 0;
+}
+
+.delayed-asset.visible {
+  animation: fadeIn 0.8s ease-in forwards;
+  animation-delay: 2.9s;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.media-btn {
+  background: transparent;
+  border: none;
+  padding: 0;
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.media-btn:hover {
+  opacity: 0.85;
+  transform: scale(1.08);
+}
+#playPauseBtn.media-btn {
   display:none;
 }
 
@@ -122,6 +153,8 @@ a {
   position: relative;
   overflow: hidden;
 }
+
+
 .ph .im {
   position: absolute;
   inset: 0;
@@ -322,7 +355,7 @@ h1 {
   body {
     font-size: 16px;
   }
-  #playPauseBtn{
+  #playPauseBtn.media-btn {
   display:block;
   }
   h1 {
@@ -345,9 +378,7 @@ h1 {
     width: 80vw;
     margin-bottom: -30px;
   }
-  .about{
-    padding: 0 50px;
-  }
+
   .logo,
   .top.inner .logo {
     font-size: 40px;
@@ -441,6 +472,15 @@ nav.home {
     width: 22px;
     height: 22px;
   }
+
+  .about .im{
+    margin: 0 50px;
+  }
+  .about .ph{
+    height: 400px;
+    width: 100%;
+  }
+
 }
 @media (prefers-reduced-motion: reduce) {
   .audio-btn {
