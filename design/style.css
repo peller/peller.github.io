@@ -5,6 +5,20 @@
   --ph: #fff;
   --band: rgba(255, 202, 27, 0.6);
 }
+.delayed-asset {
+  opacity: 0;
+}
+
+.delayed-asset.visible {
+  animation: fadeIn 0.8s ease-in forwards;
+  animation-delay: 2.9s;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
 .media-btn {
   background: transparent;
   border: none;
